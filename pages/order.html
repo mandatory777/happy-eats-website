@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Order Online | Happy Eats & Acai Bar</title>
+  <meta name="description" content="Order online from Happy Eats & Acai Bar through Toast. Quick pickup — skip the line!">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar" id="navbar">
+    <div class="container">
+      <a href="../index.html" class="nav-logo">
+        <div class="logo-icon">&#x1F338;</div>
+        <span>Happy Eats</span>
+      </a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="menu.html">Menu</a></li>
+        <li><a href="order.html" class="active">Order Online</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="order.html" class="nav-order-btn">Order Now</a></li>
+      </ul>
+      <div class="hamburger" id="hamburger">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+  </nav>
+
+  <!-- PAGE HEADER -->
+  <header class="page-header">
+    <h1 class="neon-text">Order Online</h1>
+    <p>Skip the line — order ahead for pickup through Toast</p>
+  </header>
+
+  <!-- ORDER OPTIONS -->
+  <section class="order-section">
+    <div class="container">
+      <div class="order-options">
+        <div class="order-card">
+          <div class="icon">&#128241;</div>
+          <h3>Order on Toast</h3>
+          <p>Browse our full menu and place your order directly through our Toast online ordering system. Fast, easy, and ready when you are.</p>
+          <!--
+            ============================================================
+            TOAST INTEGRATION — REPLACE THE LINK BELOW
+            ============================================================
+            Replace this href with your actual Toast online ordering URL.
+            Toast provides this when you enable online ordering.
+            Format: https://www.toasttab.com/your-restaurant-name
+            ============================================================
+          -->
+          <a href="#toast-order" class="btn btn-primary" id="toastOrderBtn">Start Your Order</a>
+        </div>
+        <div class="order-card">
+          <div class="icon">&#128222;</div>
+          <h3>Call to Order</h3>
+          <p>Prefer to call it in? Give us a ring and we'll have it ready for you.</p>
+          <a href="tel:+16625616063" class="btn btn-outline">Call Us</a>
+        </div>
+        <div class="order-card">
+          <div class="icon">&#128205;</div>
+          <h3>Walk In</h3>
+          <p>Come say hi! Walk in, order at the counter, and enjoy the vibes while we make your food.</p>
+          <a href="contact.html" class="btn btn-outline">Get Directions</a>
+        </div>
+      </div>
+
+      <!-- TOAST EMBEDDED ORDERING -->
+      <div class="toast-embed-container" id="toast-order">
+        <h2>&#127828; Toast Online Ordering</h2>
+
+        <!--
+          ============================================================
+          TOAST EMBED INSTRUCTIONS
+          ============================================================
+
+          OPTION 1: Toast Direct Link (Recommended for simplicity)
+          ---------------------------------------------------------
+          Replace the placeholder below with a button/link that opens
+          your Toast ordering page in a new tab:
+
+          <a href="https://www.toasttab.com/YOUR-RESTAURANT-SLUG"
+             target="_blank" class="btn btn-primary"
+             style="font-size:1.2rem; padding:18px 48px;">
+            Open Full Ordering Menu
+          </a>
+
+          OPTION 2: Toast Embedded iFrame
+          ---------------------------------------------------------
+          If Toast provides an embeddable widget, replace the
+          placeholder div with:
+
+          <iframe
+            src="https://www.toasttab.com/YOUR-RESTAURANT-SLUG"
+            style="width:100%; height:800px; border:none; border-radius:12px;"
+            title="Toast Online Ordering">
+          </iframe>
+
+          OPTION 3: Toast Online Ordering Script (Advanced)
+          ---------------------------------------------------------
+          Toast may provide a JavaScript snippet. Add it here:
+
+          <div id="toast-online-ordering"></div>
+          <script src="TOAST_PROVIDED_SCRIPT_URL"></script>
+
+          ============================================================
+          HOW TO GET YOUR TOAST URL:
+          1. Log in to Toast Web (toastweb.com)
+          2. Go to Online Ordering settings
+          3. Copy your restaurant's online ordering URL
+          4. Replace the placeholder below
+          ============================================================
+        -->
+
+        <div style="text-align:center; padding: 40px 20px;">
+          <p style="font-size:1.1rem; color:#ccc; margin-bottom:24px;">Browse our full menu and place your order directly through Toast.</p>
+          <a href="https://www.toasttab.com/local/order/happy-eats-acai-bar-1347-lakeview-dr" target="_blank" rel="noopener" class="btn btn-primary" style="font-size:1.2rem; padding:18px 48px;">
+            Open Full Ordering Menu
+          </a>
+          <p style="margin-top:20px; color:#999; font-size:.85rem;">You'll be taken to our Toast ordering page to browse, customize, and pay.</p>
+        </div>
+      </div>
+
+      <!-- ORDERING INFO -->
+      <div style="margin-top:60px; text-align:center;">
+        <h2 class="section-title" style="font-size:2rem;">How It Works</h2>
+        <p class="section-subtitle">Three simple steps to happiness.</p>
+        <div class="highlights-grid">
+          <div class="highlight-card">
+            <div class="icon" style="font-size:2.2rem;">1&#65039;&#8419;</div>
+            <h3>Browse & Choose</h3>
+            <p>Pick your favorites from our full menu on Toast.</p>
+          </div>
+          <div class="highlight-card">
+            <div class="icon" style="font-size:2.2rem;">2&#65039;&#8419;</div>
+            <h3>Pay Online</h3>
+            <p>Checkout securely through Toast's payment system.</p>
+          </div>
+          <div class="highlight-card">
+            <div class="icon" style="font-size:2.2rem;">3&#65039;&#8419;</div>
+            <h3>Pick Up & Enjoy</h3>
+            <p>Swing by, grab your order, and be happy!</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="logo">Happy Eats & Acai Bar</div>
+          <p>Serving up happiness one cup, bowl, and bite at a time. 1347 Lakeview Dr, Grenada, MS 38901.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Explore</h4>
+          <ul>
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="menu.html">Menu</a></li>
+            <li><a href="order.html">Order Online</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Company</h4>
+          <ul>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Connect</h4>
+          <ul>
+            <li><a href="https://www.facebook.com/profile.php?id=61564207606688" target="_blank" rel="noopener">Facebook</a></li>
+            <li><a href="https://www.instagram.com/happyeatsacai/" target="_blank" rel="noopener">Instagram</a></li>
+            <li><a href="https://www.tiktok.com/@happyeats_acaibar" target="_blank" rel="noopener">TikTok</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        &copy; 2026 Happy Eats & Acai Bar. All rights reserved.
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/main.js"></script>
+</body>
+</html>
