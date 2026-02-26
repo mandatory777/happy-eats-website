@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Portal | Happy Eats & Acai Bar</title>
+  <meta name="description" content="Admin portal for managing Happy Eats & Acai Bar website content.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <style>
+    /* ========== Admin-specific styles ========== */
+
+    /* Password overlay */
+    .admin-gate {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: rgba(45, 36, 36, 0.92);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .admin-gate-card {
+      background: var(--white);
+      border-radius: 20px;
+      padding: 48px 40px;
+      text-align: center;
+      max-width: 420px;
+      width: 90%;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    }
+    .admin-gate-card h2 {
+      font-family: var(--font-accent);
+      font-size: 2rem;
+      color: var(--red);
+      margin-bottom: 8px;
+    }
+    .admin-gate-card p {
+      color: var(--text-light);
+      font-size: 0.95rem;
+      margin-bottom: 24px;
+    }
+    .admin-gate-card input {
+      width: 100%;
+      padding: 14px 18px;
+      background: var(--lemon);
+      border: 1px solid rgba(205, 92, 92, 0.15);
+      border-radius: 10px;
+      color: var(--text);
+      font-family: var(--font-main);
+      font-size: 1rem;
+      text-align: center;
+      margin-bottom: 16px;
+      transition: border-color var(--transition);
+    }
+    .admin-gate-card input:focus {
+      outline: none;
+      border-color: var(--red);
+    }
+    .admin-gate-error {
+      color: var(--red);
+      font-size: 0.85rem;
+      margin-bottom: 12px;
+      display: none;
+    }
+
+    /* Admin wrapper — hidden until authenticated */
+    .admin-wrapper {
+      display: none;
+    }
+    .admin-wrapper.visible {
+      display: block;
+    }
+
+    /* Admin panel container */
+    .admin-panel {
+      padding: 40px 0 80px;
+      background: var(--cream);
+      min-height: calc(100vh - 200px);
+    }
+    .admin-card {
+      background: var(--white);
+      border-radius: 16px;
+      padding: 32px;
+      border: 1px solid rgba(205, 92, 92, 0.08);
+      box-shadow: 0 4px 20px rgba(205, 92, 92, 0.06);
+    }
+    .admin-title {
+      font-family: var(--font-accent);
+      font-size: 1.8rem;
+      color: var(--red);
+      margin-bottom: 4px;
+    }
+    .admin-subtitle {
+      color: var(--text-light);
+      font-size: 0.92rem;
+      margin-bottom: 28px;
+    }
+
+    /* Tab navigation */
+    .admin-tabs {
+      display: flex;
+      gap: 0;
+      border-bottom: 2px solid var(--lemon-dark);
+      margin-bottom: 32px;
+    }
+    .admin-tab {
+      padding: 14px 28px;
+      background: none;
+      border: none;
+      font-family: var(--font-main);
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: var(--text-light);
+      cursor: pointer;
+      position: relative;
+      transition: color var(--transition);
+      border-bottom: 3px solid transparent;
+      margin-bottom: -2px;
+    }
+    .admin-tab:hover {
+      color: var(--red);
+    }
+    .admin-tab.active {
+      color: var(--red);
+      border-bottom-color: var(--red);
+      font-weight: 600;
+    }
+
+    /* Tab panels */
+    .tab-panel {
+      display: none;
+    }
+    .tab-panel.active {
+      display: block;
+    }
+
+    /* Forms */
+    .admin-form {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 16px;
+      margin-bottom: 28px;
+      padding: 24px;
+      background: var(--lemon);
+      border-radius: 12px;
+      border: 1px solid rgba(205, 92, 92, 0.08);
+    }
+    .admin-form .form-group {
+      margin-bottom: 0;
+    }
+    .admin-form .form-group label {
+      display: block;
+      font-size: 0.85rem;
+      color: var(--text);
+      margin-bottom: 6px;
+      font-weight: 500;
+    }
+    .admin-form .form-group input,
+    .admin-form .form-group select,
+    .admin-form .form-group textarea {
+      width: 100%;
+      padding: 12px 14px;
+      background: var(--white);
+      border: 1px solid rgba(205, 92, 92, 0.12);
+      border-radius: 8px;
+      color: var(--text);
+      font-family: var(--font-main);
+      font-size: 0.9rem;
+      transition: border-color var(--transition);
+    }
+    .admin-form .form-group input:focus,
+    .admin-form .form-group select:focus,
+    .admin-form .form-group textarea:focus {
+      outline: none;
+      border-color: var(--red);
+    }
+    .admin-form-actions {
+      grid-column: 1 / -1;
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      padding-top: 4px;
+    }
+    .admin-form-actions .btn {
+      padding: 10px 24px;
+      font-size: 0.9rem;
+    }
+    .btn-cancel {
+      background: transparent;
+      color: var(--text-light);
+      border: 1px solid rgba(205, 92, 92, 0.2);
+      cursor: pointer;
+      padding: 10px 24px;
+      border-radius: 50px;
+      font-family: var(--font-main);
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: all var(--transition);
+    }
+    .btn-cancel:hover {
+      border-color: var(--red);
+      color: var(--red);
+    }
+    .btn-danger {
+      background: #d9534f;
+      color: var(--white);
+    }
+    .btn-danger:hover {
+      background: #c9302c;
+      color: var(--white);
+    }
+    .btn-sm {
+      padding: 6px 16px;
+      font-size: 0.82rem;
+      border-radius: 50px;
+    }
+
+    /* Checkbox row */
+    .checkbox-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding-top: 22px;
+    }
+    .checkbox-row input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--red);
+      cursor: pointer;
+    }
+    .checkbox-row label {
+      margin-bottom: 0 !important;
+      cursor: pointer;
+    }
+
+    /* Tables */
+    .admin-table-wrap {
+      overflow-x: auto;
+      margin-top: 8px;
+    }
+    .admin-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+    .admin-table th {
+      text-align: left;
+      padding: 12px 14px;
+      background: var(--lemon);
+      color: var(--red);
+      font-weight: 600;
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      border-bottom: 2px solid var(--lemon-dark);
+    }
+    .admin-table td {
+      padding: 12px 14px;
+      border-bottom: 1px solid rgba(205, 92, 92, 0.06);
+      color: var(--text);
+      vertical-align: middle;
+    }
+    .admin-table tr:hover td {
+      background: rgba(255, 250, 205, 0.4);
+    }
+    .admin-table .actions {
+      white-space: nowrap;
+      display: flex;
+      gap: 6px;
+    }
+
+    /* Hours list */
+    .hours-list {
+      list-style: none;
+      padding: 0;
+    }
+    .hours-list li {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 18px;
+      border-bottom: 1px solid rgba(205, 92, 92, 0.06);
+      transition: background var(--transition);
+    }
+    .hours-list li:hover {
+      background: rgba(255, 250, 205, 0.4);
+    }
+    .hours-day {
+      font-weight: 600;
+      color: var(--dark);
+      min-width: 110px;
+    }
+    .hours-time {
+      color: var(--text-light);
+      flex: 1;
+      text-align: center;
+    }
+    .hours-time.closed-tag {
+      color: var(--red);
+      font-weight: 600;
+    }
+
+    /* Images tab info box */
+    .info-box {
+      background: rgba(205, 92, 92, 0.06);
+      border: 1px solid rgba(205, 92, 92, 0.15);
+      border-radius: 10px;
+      padding: 20px 24px;
+      margin-bottom: 28px;
+      color: var(--text);
+      font-size: 0.92rem;
+      line-height: 1.7;
+    }
+    .info-box strong {
+      color: var(--red);
+    }
+    .info-box code {
+      background: rgba(205, 92, 92, 0.08);
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-size: 0.85rem;
+      color: var(--red-dark);
+    }
+
+    /* Image URL list */
+    .image-url-list {
+      list-style: none;
+      padding: 0;
+      margin-top: 12px;
+    }
+    .image-url-list li {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 14px;
+      background: var(--lemon);
+      border-radius: 8px;
+      margin-bottom: 8px;
+      gap: 12px;
+    }
+    .image-url-list li span {
+      font-size: 0.88rem;
+      color: var(--text);
+      word-break: break-all;
+      flex: 1;
+    }
+
+    /* Section divider */
+    .admin-section-label {
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--red);
+      margin: 32px 0 16px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--lemon-dark);
+    }
+
+    /* Empty state */
+    .empty-state {
+      text-align: center;
+      padding: 40px 20px;
+      color: var(--text-light);
+      font-size: 0.95rem;
+    }
+
+    /* Toast message */
+    .admin-toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: var(--dark);
+      color: var(--white);
+      padding: 14px 24px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      z-index: 10000;
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
+      transform: translateY(100px);
+      opacity: 0;
+      transition: all 0.3s ease;
+    }
+    .admin-toast.show {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    /* Back link */
+    .admin-back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--text-light);
+      font-size: 0.9rem;
+      margin-bottom: 20px;
+      transition: color var(--transition);
+    }
+    .admin-back-link:hover {
+      color: var(--red);
+    }
+
+    /* Responsive tweaks for admin */
+    @media (max-width: 768px) {
+      .admin-form {
+        grid-template-columns: 1fr;
+      }
+      .admin-tabs {
+        overflow-x: auto;
+      }
+      .admin-tab {
+        padding: 12px 18px;
+        font-size: 0.88rem;
+        white-space: nowrap;
+      }
+      .admin-card {
+        padding: 20px;
+      }
+      .hours-list li {
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      .hours-day {
+        min-width: auto;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ========== NAVBAR ========== -->
+  <nav class="navbar" id="navbar">
+    <div class="container">
+      <a href="index.html" class="nav-logo">
+        <img src="images/logo.png" alt="Happy Eats & Acai Bar">
+      </a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="pages/menu.html">Menu</a></li>
+        <li><a href="pages/order.html">Order Online</a></li>
+        <li><a href="pages/about.html">About</a></li>
+        <li><a href="pages/contact.html">Contact</a></li>
+        <li><a href="pages/order.html" class="nav-order-btn">Order Now</a></li>
+      </ul>
+      <div class="hamburger" id="hamburger">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ========== PASSWORD GATE ========== -->
+  <div class="admin-gate" id="adminGate">
+    <div class="admin-gate-card">
+      <h2>Admin Portal</h2>
+      <p>Enter the admin password to continue.</p>
+      <div class="admin-gate-error" id="gateError">Incorrect password. Please try again.</div>
+      <input type="password" id="gatePassword" placeholder="Password" autofocus>
+      <button class="btn btn-primary" id="gateSubmit" style="width:100%;">Log In</button>
+    </div>
+  </div>
+
+  <!-- ========== ADMIN CONTENT (hidden until authenticated) ========== -->
+  <div class="admin-wrapper" id="adminWrapper">
+
+    <!-- Page header -->
+    <header class="page-header">
+      <h1 class="neon-text">Admin Portal</h1>
+      <p>Manage your menu, hours, and images</p>
+    </header>
+
+    <!-- Admin panel -->
+    <section class="admin-panel">
+      <div class="container">
+        <a href="index.html" class="admin-back-link">&larr; Back to homepage</a>
+
+        <div class="admin-card">
+          <h2 class="admin-title">Site Manager</h2>
+          <p class="admin-subtitle">Add, edit, and delete content stored in your browser's local storage.</p>
+
+          <!-- Tabs -->
+          <div class="admin-tabs" role="tablist">
+            <button class="admin-tab active" data-tab="menu" role="tab" aria-selected="true">Menu Items</button>
+            <button class="admin-tab" data-tab="hours" role="tab" aria-selected="false">Business Hours</button>
+            <button class="admin-tab" data-tab="images" role="tab" aria-selected="false">Images</button>
+          </div>
+
+          <!-- ===== MENU ITEMS TAB ===== -->
+          <div class="tab-panel active" id="panel-menu" role="tabpanel">
+            <form class="admin-form" id="menuForm">
+              <div class="form-group">
+                <label for="menuCategory">Category</label>
+                <select id="menuCategory" required>
+                  <option value="">Select category...</option>
+                  <option value="Coffee">Coffee</option>
+                  <option value="Acai Bowls">Acai Bowls</option>
+                  <option value="Fresh Eats">Fresh Eats</option>
+                  <option value="Smoothies & Sweet Treats">Smoothies & Sweet Treats</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="menuName">Item Name</label>
+                <input type="text" id="menuName" placeholder="e.g. Cookie Butter Latte" required>
+              </div>
+              <div class="form-group">
+                <label for="menuDesc">Description</label>
+                <input type="text" id="menuDesc" placeholder="Short description (optional)">
+              </div>
+              <div class="form-group">
+                <label for="menuPrice">Price</label>
+                <input type="text" id="menuPrice" placeholder="e.g. $5 or $11+" required>
+              </div>
+              <input type="hidden" id="menuEditId" value="">
+              <div class="admin-form-actions">
+                <button type="submit" class="btn btn-primary btn-sm" id="menuSubmitBtn">Add Item</button>
+                <button type="button" class="btn-cancel btn-sm" id="menuCancelBtn" style="display:none;">Cancel Edit</button>
+              </div>
+            </form>
+
+            <div class="admin-table-wrap">
+              <table class="admin-table" id="menuTable">
+                <thead>
+                  <tr>
+                    <th>Category</th>
+                    <th>Item</th>
+                    <th>Description</th>
+                    <th>Price</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="menuTableBody">
+                  <!-- Rendered by JS -->
+                </tbody>
+              </table>
+              <div class="empty-state" id="menuEmpty" style="display:none;">No menu items yet. Add one above!</div>
+            </div>
+          </div>
+
+          <!-- ===== BUSINESS HOURS TAB ===== -->
+          <div class="tab-panel" id="panel-hours" role="tabpanel">
+            <form class="admin-form" id="hoursForm">
+              <div class="form-group">
+                <label for="hoursDay">Day of Week</label>
+                <select id="hoursDay" required>
+                  <option value="">Select day...</option>
+                  <option value="Monday">Monday</option>
+                  <option value="Tuesday">Tuesday</option>
+                  <option value="Wednesday">Wednesday</option>
+                  <option value="Thursday">Thursday</option>
+                  <option value="Friday">Friday</option>
+                  <option value="Saturday">Saturday</option>
+                  <option value="Sunday">Sunday</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="hoursOpen">Open Time</label>
+                <input type="time" id="hoursOpen">
+              </div>
+              <div class="form-group">
+                <label for="hoursClose">Close Time</label>
+                <input type="time" id="hoursClose">
+              </div>
+              <div class="form-group">
+                <div class="checkbox-row">
+                  <input type="checkbox" id="hoursClosed">
+                  <label for="hoursClosed">Closed</label>
+                </div>
+              </div>
+              <input type="hidden" id="hoursEditId" value="">
+              <div class="admin-form-actions">
+                <button type="submit" class="btn btn-primary btn-sm" id="hoursSubmitBtn">Add Hours</button>
+                <button type="button" class="btn-cancel btn-sm" id="hoursCancelBtn" style="display:none;">Cancel Edit</button>
+              </div>
+            </form>
+
+            <ul class="hours-list" id="hoursList">
+              <!-- Rendered by JS -->
+            </ul>
+            <div class="empty-state" id="hoursEmpty" style="display:none;">No hours set. Add them above!</div>
+          </div>
+
+          <!-- ===== IMAGES TAB ===== -->
+          <div class="tab-panel" id="panel-images" role="tabpanel">
+            <div class="info-box">
+              <strong>How image management works:</strong><br>
+              To update actual image files on the site, replace the corresponding files inside the
+              <code>/images</code> folder on your web server (e.g. <code>images/logo.png</code>,
+              <code>images/hero-bg.jpg</code>). The forms below let you set <strong>image URLs</strong>
+              that the site can reference from localStorage &mdash; useful for linking to external
+              images or CDN-hosted photos without touching the server files.
+            </div>
+
+            <!-- Hero background image -->
+            <h3 class="admin-section-label">Hero Background Image URL</h3>
+            <form class="admin-form" id="heroImageForm" style="grid-template-columns: 1fr auto;">
+              <div class="form-group">
+                <label for="heroImageUrl">Image URL</label>
+                <input type="url" id="heroImageUrl" placeholder="https://example.com/hero-bg.jpg">
+              </div>
+              <div class="admin-form-actions">
+                <button type="submit" class="btn btn-primary btn-sm">Save</button>
+                <button type="button" class="btn-cancel btn-sm" id="heroClearBtn">Clear</button>
+              </div>
+            </form>
+            <div id="heroPreview" style="margin-bottom:32px;"></div>
+
+            <!-- Featured item image URLs -->
+            <h3 class="admin-section-label">Featured Item Image URLs</h3>
+            <form class="admin-form" id="featuredImageForm" style="grid-template-columns: 1fr 1fr auto;">
+              <div class="form-group">
+                <label for="featuredLabel">Label</label>
+                <input type="text" id="featuredLabel" placeholder="e.g. Signature Acai Bowl" required>
+              </div>
+              <div class="form-group">
+                <label for="featuredUrl">Image URL</label>
+                <input type="url" id="featuredUrl" placeholder="https://example.com/acai.jpg" required>
+              </div>
+              <input type="hidden" id="featuredEditId" value="">
+              <div class="admin-form-actions">
+                <button type="submit" class="btn btn-primary btn-sm" id="featuredSubmitBtn">Add Image</button>
+                <button type="button" class="btn-cancel btn-sm" id="featuredCancelBtn" style="display:none;">Cancel Edit</button>
+              </div>
+            </form>
+
+            <ul class="image-url-list" id="featuredList">
+              <!-- Rendered by JS -->
+            </ul>
+            <div class="empty-state" id="featuredEmpty" style="display:none;">No featured images set.</div>
+          </div>
+
+        </div><!-- /.admin-card -->
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <div class="logo">Happy Eats & Acai Bar</div>
+            <p>Serving up happiness one cup, bowl, and bite at a time. 1347 Lakeview Dr, Grenada, MS 38901.</p>
+          </div>
+          <div class="footer-col">
+            <h4>Explore</h4>
+            <ul>
+              <li><a href="index.html">Home</a></li>
+              <li><a href="pages/menu.html">Menu</a></li>
+              <li><a href="pages/order.html">Order Online</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4>Company</h4>
+            <ul>
+              <li><a href="pages/about.html">About Us</a></li>
+              <li><a href="pages/contact.html">Contact</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4>Connect</h4>
+            <ul>
+              <li><a href="https://www.facebook.com/profile.php?id=61564207606688" target="_blank" rel="noopener">Facebook</a></li>
+              <li><a href="https://www.instagram.com/happyeatsacai/" target="_blank" rel="noopener">Instagram</a></li>
+              <li><a href="https://www.tiktok.com/@happyeats_acaibar" target="_blank" rel="noopener">TikTok</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          &copy; 2026 Happy Eats & Acai Bar. All rights reserved.
+        </div>
+      </div>
+    </footer>
+  </div><!-- /.admin-wrapper -->
+
+  <!-- Toast notification -->
+  <div class="admin-toast" id="adminToast"></div>
+
+  <script src="js/main.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

@@ -23,16 +23,14 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  /* ---------- Navbar background on scroll ---------- */
+  /* ---------- Navbar scroll effect ---------- */
   const navbar = document.getElementById('navbar');
   if (navbar) {
     window.addEventListener('scroll', () => {
       if (window.scrollY > 60) {
-        navbar.style.background = 'rgba(255,250,205,.95)';
-        navbar.style.borderBottomColor = 'rgba(205,92,92,.2)';
+        navbar.classList.add('scrolled');
       } else {
-        navbar.style.background = 'rgba(255,250,205,.9)';
-        navbar.style.borderBottomColor = 'rgba(205,92,92,.12)';
+        navbar.classList.remove('scrolled');
       }
     });
   }
@@ -79,8 +77,6 @@ document.addEventListener('DOMContentLoaded', () => {
         return;
       }
 
-      // For now, show a success message.
-      // Replace with actual form submission (e.g., Formspree, Netlify Forms, or custom backend).
       alert(`Thanks, ${name}! Your message has been received. We'll get back to you soon!`);
       contactForm.reset();
     });
