@@ -28,11 +28,11 @@ document.addEventListener('DOMContentLoaded', () => {
   if (navbar) {
     window.addEventListener('scroll', () => {
       if (window.scrollY > 60) {
-        navbar.style.background = 'rgba(17,17,17,.95)';
-        navbar.style.borderBottomColor = 'rgba(255,45,138,.25)';
+        navbar.style.background = 'rgba(15,38,26,.95)';
+        navbar.style.borderBottomColor = 'rgba(212,160,196,.25)';
       } else {
-        navbar.style.background = 'rgba(17,17,17,.85)';
-        navbar.style.borderBottomColor = 'rgba(255,45,138,.15)';
+        navbar.style.background = 'rgba(15,38,26,.85)';
+        navbar.style.borderBottomColor = 'rgba(212,160,196,.15)';
       }
     });
   }
